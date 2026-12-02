@@ -27,7 +27,8 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           mkdir -p _site/audio
-          cp -f cover.jpg feed.xml index.html .nojekyll _site/ 2>/dev/null || true
+          # 整站静态文件（index / episodes / assets / covers / chapters / data / feed.xml ...）
+          tar --exclude='./.git' --exclude='./.github' --exclude='./_site' -cf - . | tar -xf - -C _site
           gh release download podcast-audio -D _site/audio --pattern "*.mp3" || true
           ls -lh _site _site/audio
       - name: Setup Pages
